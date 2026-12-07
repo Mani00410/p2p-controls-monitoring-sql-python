@@ -1,0 +1,113 @@
+{
+  "overall": {
+    "invoices_total": 7119,
+    "invoice_anomalies_injected": 239,
+    "invoice_exceptions_flagged": 382,
+    "invoice_recall_pct": 96.2,
+    "invoice_precision_pct": 60.2,
+    "governance_checks_failed": 4,
+    "governance_checks_total": 4,
+    "isolation_forest_flagged": 356,
+    "isolation_forest_recall_pct": 26.8,
+    "isolation_forest_precision_pct": 18.0,
+    "rules_plus_iso_recall_pct": 96.2
+  },
+  "controls": [
+    {
+      "control_id": "C1",
+      "control": "Duplicate invoices",
+      "injected": 60,
+      "flagged": 86,
+      "true_positives": 60,
+      "false_negatives": 0,
+      "false_positives_strict": 26,
+      "false_positives_unexplained": 26,
+      "recall_pct": 100.0,
+      "precision_pct": 69.8,
+      "value_of_true_positives_inr": 828063.73
+    },
+    {
+      "control_id": "C2",
+      "control": "Split invoices (approval limit avoidance)",
+      "injected": 59,
+      "flagged": 184,
+      "true_positives": 50,
+      "false_negatives": 9,
+      "false_positives_strict": 134,
+      "false_positives_unexplained": 130,
+      "recall_pct": 84.7,
+      "precision_pct": 27.2,
+      "value_of_true_positives_inr": 1635652.65
+    },
+    {
+      "control_id": "C3",
+      "control": "Segregation of duties",
+      "injected": 40,
+      "flagged": 40,
+      "true_positives": 40,
+      "false_negatives": 0,
+      "false_positives_strict": 0,
+      "false_positives_unexplained": 0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "value_of_true_positives_inr": 633586.08
+    },
+    {
+      "control_id": "C4",
+      "control": "PO over-billing (3-way match)",
+      "injected": 50,
+      "flagged": 50,
+      "true_positives": 50,
+      "false_negatives": 0,
+      "false_positives_strict": 0,
+      "false_positives_unexplained": 0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "value_of_true_positives_inr": 826804.08
+    },
+    {
+      "control_id": "C5",
+      "control": "Approval limit breach",
+      "injected": 30,
+      "flagged": 30,
+      "true_positives": 30,
+      "false_negatives": 0,
+      "false_positives_strict": 0,
+      "false_positives_unexplained": 0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "value_of_true_positives_inr": 4231905.71
+    },
+    {
+      "control_id": "C6",
+      "control": "Shared vendor bank account",
+      "injected": 16,
+      "flagged": 16,
+      "true_positives": 16,
+      "false_negatives": 0,
+      "false_positives_strict": 0,
+      "false_positives_unexplained": 0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "value_of_true_positives_inr": 0.0
+    }
+  ],
+  "governance": [
+    {
+      "check": "invoices with no approver recorded",
+      "failing_records": 12
+    },
+    {
+      "check": "payment dated before the invoice date",
+      "failing_records": 8
+    },
+    {
+      "check": "vendors with no bank account on file",
+      "failing_records": 5
+    },
+    {
+      "check": "duplicate vendor records (same name after trimming and ignoring case)",
+      "failing_records": 6
+    }
+  ]
+}

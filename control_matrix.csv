@@ -1,0 +1,10 @@
+control_id,risk,control_objective,test_performed,severity,recommended_preventive_control
+C1,Paying the same invoice twice,Each invoice is paid once,Same vendor + same amount within 7 days (SQL self-join),High,System block on matching vendor/amount/date window before payment release
+C2,Purchase split to avoid senior approval,Spend above the limit gets senior approval,Pairs of invoices from one vendor within 2 days that together exceed the limit and were approved by junior approvers,High,Rolling vendor-level spend check across the approval window
+C3,Fraud by one person controlling vendor setup and approval,Duties are separated,Approver equals the user who created the vendor,High,Role-based access that prevents the same user doing both
+C4,Paying more than was ordered,Invoice matches the purchase order,Invoice more than 10% above PO amount,Medium,Automatic hold on invoices outside the PO tolerance
+C5,Approval outside delegated authority,Approvals follow the limit matrix,Invoice above the limit not approved by a senior approver,High,Workflow that routes high-value invoices to senior approvers only
+C6,Fictitious or duplicate vendors,Vendor master is unique and valid,Vendors sharing one bank account,High,Unique constraint and review on bank account changes
+G1,Weak data governance,Mandatory fields are populated,Missing approver / missing bank account,Medium,Make fields mandatory at entry
+G2,Weak data governance,Dates are logically valid,Payment date before invoice date,Medium,Validation rule at payment entry
+G3,Weak data governance,Vendor master has no duplicates,Same vendor name after trimming and ignoring case,Medium,Duplicate-name check at vendor creation

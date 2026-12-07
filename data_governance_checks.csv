@@ -1,0 +1,5 @@
+check,failing_records
+invoices with no approver recorded,12
+payment dated before the invoice date,8
+vendors with no bank account on file,5
+duplicate vendor records (same name after trimming and ignoring case),6

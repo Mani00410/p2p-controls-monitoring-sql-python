@@ -1,0 +1,7 @@
+control_id,control,injected,flagged,true_positives,false_negatives,false_positives_strict,false_positives_unexplained,recall_pct,precision_pct,value_of_true_positives_inr
+C1,Duplicate invoices,60,86,60,0,26,26,100.0,69.8,828063.73
+C2,Split invoices (approval limit avoidance),59,184,50,9,134,130,84.7,27.2,1635652.65
+C3,Segregation of duties,40,40,40,0,0,0,100.0,100.0,633586.08
+C4,PO over-billing (3-way match),50,50,50,0,0,0,100.0,100.0,826804.08
+C5,Approval limit breach,30,30,30,0,0,0,100.0,100.0,4231905.71
+C6,Shared vendor bank account,16,16,16,0,0,0,100.0,100.0,0.0
